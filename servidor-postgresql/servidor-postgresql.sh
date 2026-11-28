@@ -25,6 +25,9 @@ fi
 }
 
 crea_contrasenya_postgres(){
+    if [ -f "contrasenya.sql" ]; then
+    chown isard:isard contrasenya.sql
+    cp contrasenya.sql /tmp/contrasenya.sql
     sudo -u postgres psql -f contrasenya.sql
 }
 

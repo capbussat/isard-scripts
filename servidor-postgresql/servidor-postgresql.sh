@@ -29,6 +29,7 @@ crea_contrasenya_postgres(){
     chown isard:isard contrasenya.sql
     cp contrasenya.sql /tmp/contrasenya.sql
     sudo -u postgres psql -f contrasenya.sql
+    fi
 }
 
 crea_bd_alumnes(){

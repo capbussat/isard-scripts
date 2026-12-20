@@ -19,10 +19,12 @@ Components: stable
 Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
-## Darrerar versió
+## Darrera versió
+sudo apt update -y \
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ## Prova
 sudo systemctl status docker
+
 sudo docker run hello-world
 ## Afegeix-te al grup docker
 sudo usermod -aG docker $USER
@@ -30,11 +32,6 @@ sudo usermod -aG docker $USER
 ## Prova el terminal i surt amb exit
 docker run -it alpine sh
 ## Comprova imatges i contenidors
-docker container list
-docker images list
+docker container list \
+docker images list \
 docker ps -a
-
-
-
-
-sudo apt update

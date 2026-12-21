@@ -1,0 +1,27 @@
+#!/bin/bash
+#!/bin/bash
+set -euo pipefail
+
+# Comprova errors
+set -euo pipefail
+SERVER_DIRECTORY="/srv/samba" 
+
+instal_samba(){
+echo "Instal·la Samba server"
+sudo apt update && sudo apt install samba
+echo "Crea el directori"
+sudo mkdir -P "$SERVER_DIRECTORY"
+echo "" >> sudo tee /etc/samba/smb.cnf
+}
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../common/menu.sh"
+
+declare -a MENU_ITEMS=(
+    "instal_samba:Vols instal·lar un servidor Samba /srv/samba?"
+    "surt:Vols sortir?"
+)
+
+mostra_menu
+read -ra opcio
+executa_seleccio "${opcio[@]}"

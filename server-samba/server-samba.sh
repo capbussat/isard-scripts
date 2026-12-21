@@ -12,6 +12,9 @@ sudo apt update && sudo apt install samba
 sudo systemctl enable --now smbd
 echo "Crea el directori"
 sudo mkdir -p "$SERVER_DIRECTORY"
+sudo chown -R nobody:nogroup "$SERVER_DIRECTORY"
+sudo find "$SERVER_DIRECTORY" -type d -exec chmod 755 {} +
+sudo find "$SERVER_DIRECTORY" -type f -exec chmod 644 {} +
 echo "Configura el servidor"
 if [ -f /etc/samba/smb.conf ]; then
 cat << 'EOF' | sudo tee -a /etc/samba/smb.conf

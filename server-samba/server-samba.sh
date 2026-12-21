@@ -13,7 +13,7 @@ sudo systemctl enable --now smbd
 echo "Crea el directori"
 sudo mkdir -p "$SERVER_DIRECTORY"
 echo "Configura el servidor"
-if [ -f /etc/samba/smb.conf]; then
+if [ -f /etc/samba/smb.conf ]; then
 cat << 'EOF' | sudo tee -a /etc/samba/smb.conf
 [share]
 path = /srv/samba

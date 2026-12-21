@@ -11,14 +11,16 @@ echo "Instal·la Samba server"
 sudo apt update && sudo apt install samba
 sudo systemctl enable --now smbd
 echo "Crea el directori"
-sudo mkdir -P "$SERVER_DIRECTORY"
-
+sudo mkdir -p "$SERVER_DIRECTORY"
+echo "Configura el servidor"
+if [ -f /etc/samba/smb.conf]; then
 cat << 'EOF' | sudo tee -a /etc/samba/smb.conf
 [share]
 path = /srv/samba
 read only = no
 browseable = yes
 EOF
+fi
 echo "Comprovacions: "
 sudo systemctl restart smbd
 

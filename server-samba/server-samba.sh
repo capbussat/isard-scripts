@@ -23,7 +23,7 @@ EOF
 fi
 echo "Comprovacions: "
 sudo systemctl restart smbd
-
+sudo systemctl status smbd
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

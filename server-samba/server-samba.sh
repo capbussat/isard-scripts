@@ -22,6 +22,8 @@ cat << 'EOF' | sudo tee -a /etc/samba/smb.conf
 path = /srv/samba
 read only = no
 browseable = yes
+guest ok = no
+valid users = smbuser
 EOF
 fi
 echo "Comprovacions: "
@@ -29,11 +31,20 @@ sudo systemctl restart smbd
 sudo systemctl status smbd
 }
 
+add_samba_user(){
+echo "Crea un usuari i afegeix-lo a samba"
+sudo useradd -s /usr/sbin/nologin smbuser
+sudo smbpasswd -a smbuser
+sudo chown -R smbuser:smbuser "$SERVER_DIRECTORY"
+sudo chmod -R 770 "$SERVER_DIRECTORY"
+}
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../common/menu.sh"
 
 declare -a MENU_ITEMS=(
     "instal_samba:Vols instal·lar un servidor Samba /srv/samba?"
+    "add_samba_user:Vols afegir un usuari smbuser?
     "surt:Vols sortir?"
 )
 

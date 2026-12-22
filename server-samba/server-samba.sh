@@ -37,6 +37,8 @@ sudo useradd -s /usr/sbin/nologin smbuser
 sudo smbpasswd -a smbuser
 sudo chown -R smbuser:smbuser "$SERVER_DIRECTORY"
 sudo chmod -R 770 "$SERVER_DIRECTORY"
+sudo testparm -s
+sudo systemctl restart smbd
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

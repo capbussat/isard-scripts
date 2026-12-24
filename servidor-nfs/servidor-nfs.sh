@@ -94,10 +94,9 @@ echo "Adéu";
 }
 
 desactiva_nfs3(){
-  echo "Desactivo nfs3: "
-  echo "[nfsd]"   | sudo tee -a /etc/nfs.conf
-  echo "vers3=n"  | sudo tee -a /etc/nfs.conf
-  sudo systemctl restart nfs-kernel-server
+  echo "Desactiva nfs3: "
+  echo "Afegeix vers3=n sota de [nfsd] i reinicia el servidor"
+  echo "sudo systemctl restart nfs-kernel-server"
 }
 
 # usa script ../common/menu.sh

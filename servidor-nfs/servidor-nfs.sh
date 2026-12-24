@@ -39,10 +39,10 @@ crea_fitxer_exports(){
     echo "Esborrat /etc/exports ..."
   fi
   sudo touch /etc/exports
-  echo "${SHARED} 192.168.1.0/24(ro,sync,all_squash,no_subtree_check)" | sudo tee -a /etc/exports   
-  echo "${EXCHANGE} 192.168.1.0/24(rw,sync,all_squash,no_subtree_check)"  | sudo tee -a /etc/exports   
+  echo "${SHARED} ${NET}(ro,sync,all_squash,no_subtree_check)" | sudo tee -a /etc/exports   
+  echo "${EXCHANGE} ${NET}(rw,sync,all_squash,no_subtree_check)"  | sudo tee -a /etc/exports   
   sudo exportfs -ra
-  echo "Permís de lectura per a la xarxa 192.168.1.0/24."
+  echo "Permís de lectura per a la xarxa ${NET}."
 }
 
 install_autofs(){

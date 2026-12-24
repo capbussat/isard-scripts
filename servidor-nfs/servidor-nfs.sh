@@ -46,15 +46,6 @@ crea_fitxer_exports(){
   echo "Permís de lectura per a la xarxa ${NET}."
 }
 
-install_autofs(){
-  sudo apt update -y &&  sudo apt install autofs nfs-common -y
-  sudo touch /etc/auto.master
-  sudo touch /etc/auto.nfs
-  echo "en desenvolupament" | sudo tee -a /etc/auto.master
-  echo "Creat /etc/auto.master"
-  
-}
-
 actualitza_xarxa(){
 if [ -f "/etc/netplan/99-isardvdi-conf.yaml" ]; then 
     echo "Fent backup"

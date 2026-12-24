@@ -30,7 +30,8 @@ crea_fitxer_exports(){
   sudo chown -R nobody:nogroup ${EXCHANGE}
   sudo chmod 2775 "${EXCHANGE}"
   sudo find "${EXCHANGE}" -type d -exec chmod 2775 {} +
-  sudo find "${EXCHANGE}" -type f -exec chmod 664 {} +  echo "Permisos aplicats."
+  sudo find "${EXCHANGE}" -type f -exec chmod 664 {} +  
+  echo "Permisos aplicats."
 
   if [ -f /etc/exports ]; then
     echo "Ja existeix /etc/exports. Pulsa qualsevol tecla per esborrar-lo o surt amb cltr+c)?"

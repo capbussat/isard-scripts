@@ -40,6 +40,7 @@ source "$SCRIPT_DIR/../common/menu.sh"
 declare -a MENU_ITEMS=(
     "instal_nfs_client:Vols instal·lar un client NFS amb /srv/shared muntat a /home/shared?"
     "crea_shared_directory:Vols crear $SHARED_SERVER_DIRECTORY com $SHARED_LOCAL_DIRECTORY ?"
+     "crea_exchange_directory:Vols crear $EXCHANGE_SERVER_DIRECTORY com $EXCHANGE_LOCAL_DIRECTORY ?"
     "surt:Vols sortir?"
 )
 

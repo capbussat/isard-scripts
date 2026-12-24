@@ -10,7 +10,7 @@ EXCHANGE_LOCAL_DIRECTORY="/mnt/exchange
 ADDRESS="192.168.1.1"
 
 instal_nfs_client(){
-echo "Instal·la nfs client"
+echo "Actualitza i instal nfs client"
 sudo apt update && sudo apt install nfs-common
 }
 

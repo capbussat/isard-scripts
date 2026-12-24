@@ -41,7 +41,7 @@ crea_fitxer_exports(){
   sudo touch /etc/exports
   echo "${SHARED} ${NET}(ro,sync,all_squash,no_subtree_check)" | sudo tee -a /etc/exports   
   echo "${EXCHANGE} ${NET}(rw,sync,all_squash,no_subtree_check)"  | sudo tee -a /etc/exports   
-  sudo exportfs -ra
+  sudo exportfs -rav
   echo "Permís de lectura per a la xarxa ${NET}."
 }
 

@@ -11,7 +11,7 @@ echo "Fitxer d'instal·lació:"
 echo "***";
 instala_nfs(){
   sudo apt update -y && sudo apt upgrade -y
-  sudo apt install nfs-kernel-server
+  sudo apt install nfs-kernel-server -y
   echo "Instal·lació completa"
   sudo systemctl restart nfs-kernel-server
   sudo systemctl status nfs-kernel-server
@@ -46,7 +46,7 @@ crea_fitxer_exports(){
 }
 
 install_autofs(){
-  sudo apt update -y &&  sudo apt install autofs nfs-common
+  sudo apt update -y &&  sudo apt install autofs nfs-common -y
   sudo touch /etc/auto.master
   sudo touch /etc/auto.nfs
   echo "en desenvolupament" | sudo tee -a /etc/auto.master
@@ -75,8 +75,8 @@ network:
       addresses:
         - ${ADDR}
 EOF
-    chmod 600 /etc/netplan/99-isardvdi-conf2.yaml
-    netplan apply
+    sudo chmod 600 /etc/netplan/99-isardvdi-conf2.yaml
+    sudo netplan apply
 else
     echo "No cal actualitzar la configuració de netplan"
 fi

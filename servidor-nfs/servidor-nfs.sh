@@ -3,6 +3,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ADDR="192.168.1.1/24"
 NET="192.168.1.0/24"
+SHARED=/srv/shared
+EXCHANGE=/srv/exchange
 
 clear
 echo "Fitxer d'instal·lació:"
@@ -17,12 +19,19 @@ instala_nfs(){
 }
 
 crea_fitxer_exports(){
-  sudo mkdir -p /srv/shared
-  echo "Creat el directori /srv/shared"
-  sudo chown -R nobody:nogroup /srv/shared
-  sudo find /srv/shared -type d -exec chmod 755 {} +
-  sudo find /srv/shared -type f -exec chmod 644 {} +
+  sudo mkdir -p ${SHARED}
+  echo "Creat el directori ${SHARED} per només lectura"
+  sudo chown -R nobody:nogroup ${SHARED}
+  sudo find ${SHARED} -type d -exec chmod 755 {} +
+  sudo find ${SHARED} -type f -exec chmod 644 {} +
   echo "Permisos aplicats."
+  sudo mkdir -p ${EXCHANGE}
+  echo "Creat el directori ${EXCHANGE} per lectura/esciptura"
+  sudo chown -R nobody:nogroup ${EXCHANGE}
+  sudo find ${EXCHANGE} -type d -exec chmod 755 {} +
+  sudo find ${EXCHANGE} -type f -exec chmod 644 {} +
+  echo "Permisos aplicats."
+
   if [ -f /etc/exports ]; then
     echo "Ja existeix /etc/networks. Vols continuar i esborrar-lo o sortir amb cltr+c)?"
     read -n1;
@@ -30,7 +39,8 @@ crea_fitxer_exports(){
     echo "Esborrat /etc/exports ..."
   fi
   sudo touch /etc/exports
-  echo "/srv/shared 192.168.1.0/24(ro,sync,no_subtree_check)" | sudo tee -a /etc/exports   
+  echo "${SHARED} 192.168.1.0/24(ro,sync,all_squash,no_subtree_check)" | sudo tee -a /etc/exports   
+  echo "${EXCHANGE} 192.168.1.0/24(rw,sync,all_squash,no_subtree_check)"  | sudo tee -a /etc/exports   
   sudo exportfs -ra
   echo "Permís de lectura per a la xarxa 192.168.1.0/24."
 }
@@ -89,7 +99,7 @@ source "$SCRIPT_DIR/../common/menu.sh"
 
 declare -a MENU_ITEMS=(
   "instala_nfs:Vols instal·lar el servidor NFS?"
-  "crea_fitxer_exports:Configura el fitxer /etc/exports amb /srv/shared en lectura"
+  "crea_fitxer_exports:Configura el fitxer /etc/exports amb ${SHARED} en lectura"
   "actualitza_xarxa:Vols actualitzar la xarxa?"
   "comprova_xarxa:Vols comprovar la xarxa?"
   "surt:Vols sortir?"

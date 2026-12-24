@@ -54,7 +54,6 @@ install_autofs(){
   
 }
 
-
 actualitza_xarxa(){
 if [ -f "/etc/netplan/99-isardvdi-conf.yaml" ]; then 
     echo "Fent backup"
@@ -94,13 +93,21 @@ surt(){
 echo "Adéu";
 }
 
+desactiva_nfs3(){
+  echo "Desactivo nfs3: "
+  echo "[nfsd]"   | sudo tee -a /etc/nfs.conf
+  echo "vers3=n"  | sudo tee -a /etc/nfs.conf
+  sudo systemctl restart nfs-kernel-server
+}
+
 # usa script ../common/menu.sh
 source "$SCRIPT_DIR/../common/menu.sh"
 
 declare -a MENU_ITEMS=(
   "instala_nfs:Vols instal·lar el servidor NFS?"
-  "crea_fitxer_exports:Configura el fitxer /etc/exports amb ${SHARED} en lectura"
-  "actualitza_xarxa:Vols actualitzar la xarxa?"
+  "crea_fitxer_exports: Vols afegir ${SHARED} en lectura i ${EXCHANGE} de lectura/escriptura a /etc/exports?"
+  "desactiva_nfs3:Vols desactivar nfs3?
+  "actualitza_xarxa:Vols actualitzar la xarxa, mantenint enp1s0 amb dhcp i enp2s0 192.168.1.1/24?"
   "comprova_xarxa:Vols comprovar la xarxa?"
   "surt:Vols sortir?"
 )

@@ -26,7 +26,7 @@ crea_fitxer_exports(){
   sudo find ${SHARED} -type f -exec chmod 644 {} +
   echo "Permisos aplicats."
   sudo mkdir -p ${EXCHANGE}
-  echo "Creat el directori ${EXCHANGE} per lectura/esciptura"
+  echo "Creat el directori ${EXCHANGE} per lectura/escriptura"
   sudo chown -R nobody:nogroup ${EXCHANGE}
   sudo chmod 2775 "${EXCHANGE}"
   sudo find "${EXCHANGE}" -type d -exec chmod 2775 {} +

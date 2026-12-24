@@ -28,9 +28,9 @@ crea_fitxer_exports(){
   sudo mkdir -p ${EXCHANGE}
   echo "Creat el directori ${EXCHANGE} per lectura/esciptura"
   sudo chown -R nobody:nogroup ${EXCHANGE}
-  sudo find ${EXCHANGE} -type d -exec chmod 755 {} +
-  sudo find ${EXCHANGE} -type f -exec chmod 644 {} +
-  echo "Permisos aplicats."
+  sudo chmod 2775 "${EXCHANGE}"
+  sudo find "${EXCHANGE}" -type d -exec chmod 2775 {} +
+  sudo find "${EXCHANGE}" -type f -exec chmod 664 {} +  echo "Permisos aplicats."
 
   if [ -f /etc/exports ]; then
     echo "Ja existeix /etc/exports. Pulsa qualsevol tecla per esborrar-lo o surt amb cltr+c)?"

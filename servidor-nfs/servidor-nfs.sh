@@ -33,8 +33,8 @@ crea_fitxer_exports(){
   echo "Permisos aplicats."
 
   if [ -f /etc/exports ]; then
-    echo "Ja existeix /etc/networks. Vols continuar i esborrar-lo o sortir amb cltr+c)?"
-    read -n1;
+    echo "Ja existeix /etc/exporst. Pulsa qualsevol tecla per esborrar-lo o surt amb cltr+c)?"
+    read -n1 tecla;
     sudo rm /etc/exports
     echo "Esborrat /etc/exports ..."
   fi

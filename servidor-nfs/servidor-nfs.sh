@@ -105,7 +105,7 @@ source "$SCRIPT_DIR/../common/menu.sh"
 declare -a MENU_ITEMS=(
   "instala_nfs:Vols instal·lar el servidor NFS?"
   "crea_fitxer_exports: Vols afegir ${SHARED} en lectura i ${EXCHANGE} de lectura/escriptura a /etc/exports?"
-  "desactiva_nfs3:Vols desactivar nfs3?
+  "desactiva_nfs3:Vols desactivar nfs3?"
   "actualitza_xarxa:Vols actualitzar la xarxa, mantenint enp1s0 amb dhcp i enp2s0 192.168.1.1/24?"
   "comprova_xarxa:Vols comprovar la xarxa?"
   "surt:Vols sortir?"

@@ -3,25 +3,31 @@ set -euo pipefail
 
 # Comprova errors
 set -euo pipefail
-SERVER_DIRECTORY="/srv/shared" 
-LOCAL_DIRECTORY="/home/shared"
+SHARED_SERVER_DIRECTORY="/srv/shared" 
+SHARED_LOCAL_DIRECTORY="/mnt/shared"
+ADDRESS="192.168.1.1"
 
 instal_nfs_client(){
 echo "Instal·la nfs client"
 sudo apt update && sudo apt install nfs-common
-echo "Crea el directori"
-sudo mkdir "$LOCAL_DIRECTORY"
-echo "Canvia el propietari del directori $LOCAL_DIRECTORY"
-sudo chown isard:isard /home/shared
-echo "Monta el directori $LOCAL_DIRECTORY"
-sudo mount 192.168.1.1:$SERVER_DIRECTORY "$LOCAL_DIRECTORY"
-ls -l "$LOCAL_DIRECTORY"
 }
+
+crea_shared_directory(){
+echo "Crea el directori "$SHARED_LOCAL_DIRECTORY"
+sudo mkdir -p "$SHARED_LOCAL_DIRECTORY"
+echo "Canvia el propietari del directori $SHARED_LOCAL_DIRECTORY"
+sudo chown nobody:nogroup "$SHARED_LOCAL_DIRECTORY
+echo "Monta el directori $SHARED_LOCAL_DIRECTORY"
+sudo mount -v -t nfs4 -o ro,vers=4.2,proto=tcp,timeo=30,retrans=2 $ADDRESS:$SHARED_SERVER_DIRECTORY $SHARED_LOCAL_DIRECTORY
+ls -l "$SHARED_LOCAL_DIRECTORY" | less
+}
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../common/menu.sh"
 
 declare -a MENU_ITEMS=(
     "instal_nfs_client:Vols instal·lar un client NFS amb /srv/shared muntat a /home/shared?"
+    "crea_shared_directory:Vols crear $SHARED_SERVER_DIRECTORY com $SHARED_LOCAL_DIRECTORY ?"
     "surt:Vols sortir?"
 )
 

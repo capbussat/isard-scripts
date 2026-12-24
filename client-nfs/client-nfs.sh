@@ -5,6 +5,8 @@ set -euo pipefail
 set -euo pipefail
 SHARED_SERVER_DIRECTORY="/srv/shared" 
 SHARED_LOCAL_DIRECTORY="/mnt/shared"
+EXCHANGE_SERVER_DIRECTORY="/srv/exchange"
+EXCHANGE_LOCAL_DIRECTORY="/mnt/exchange
 ADDRESS="192.168.1.1"
 
 instal_nfs_client(){
@@ -20,6 +22,16 @@ sudo chown nobody:nogroup "$SHARED_LOCAL_DIRECTORY
 echo "Monta el directori $SHARED_LOCAL_DIRECTORY"
 sudo mount -v -t nfs4 -o ro,vers=4.2,proto=tcp,timeo=30,retrans=2 $ADDRESS:$SHARED_SERVER_DIRECTORY $SHARED_LOCAL_DIRECTORY
 ls -l "$SHARED_LOCAL_DIRECTORY" | less
+}
+
+crea_exchange_directory(){
+echo "Crea el directori "$EXCHANGE_LOCAL_DIRECTORY"
+sudo mkdir -p "$EXCHANGE_LOCAL_DIRECTORY"
+echo "Canvia el propietari del directori"
+sudo chown nobody:nogroup "$EXCHANGE_SERVER_DIRECTORY
+echo "Monta el directori"
+sudo mount -v -t nfs4 -o rw,vers=4.2,proto=tcp,timeo=30,retrans=2 $ADDRESS:$EXCHANGE_SERVER_DIRECTORY $EXCHANGE_LOCAL_DIRECTORY
+ls -l "$EXCHANGE_LOCAL_DIRECTORY" | less
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

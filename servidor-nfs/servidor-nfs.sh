@@ -99,12 +99,12 @@ desactiva_nfs3(){
   echo "sudo systemctl restart nfs-kernel-server"
 }
 
-# usa script ../common/menu.sh
-if [ ! -f "$MENU_FILE" ]; then
-  echo "Error: no s'ha trobat $MENU_FILE" >&2
+MENU_FILE="$SCRIPT_DIR/../common/menu.sh"
+if [ ! -f "${MENU_FILE}" ]; then
+  echo "Error: no s'ha trobat ${MENU_FILE}" >&2
   exit 1
 fi
-source "$SCRIPT_DIR/../common/menu.sh"
+source "${MENU_FILE}"
 
 declare -a MENU_ITEMS=(
   "instala_nfs:Vols instal·lar el servidor NFS?"

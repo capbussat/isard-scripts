@@ -6,14 +6,13 @@ set -euo pipefail
 SHARED_SERVER_DIRECTORY="/srv/shared" 
 SHARED_LOCAL_DIRECTORY="/mnt/shared"
 EXCHANGE_SERVER_DIRECTORY="/srv/exchange"
-EXCHANGE_LOCAL_DIRECTORY="/mnt/exchange
+EXCHANGE_LOCAL_DIRECTORY="/mnt/exchange"
 ADDRESS="192.168.1.1"
 
-instal_nfs_client(){
-echo "Actualitza i instal nfs client"
-sudo apt update && sudo apt install nfs-common
+instal_nfs_client() {
+  echo "Actualitza i instal·la el client NFS"
+  sudo apt update && sudo apt install -y nfs-common
 }
-
 crea_shared_directory(){
 echo "Crea el directori "$SHARED_LOCAL_DIRECTORY"
 sudo mkdir -p "$SHARED_LOCAL_DIRECTORY"
